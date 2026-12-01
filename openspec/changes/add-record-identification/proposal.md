@@ -23,3 +23,19 @@ PDT currently handles BCBSA token acquisition, Key Vault access, caching, and Be
 - Do not support token acquisition in Dev/Test; those environments are infrastructure/smoke-only.
 - Do not serve stale/expired tokens as a fallback if BCBSA is unavailable; fail fast with 403 and incident.
 - Do not perform downstream API redesign; existing PDT bearer-header semantics are preserved.
+
+## Open Questions
+
+1. **Okta unavailability**: If Okta is unreachable during JWT validation, should the broker retry, return 401 immediately, or fall back to cached validation state? Who decides the timeout/retry policy?
+
+2. **Rate-limit window**: Is the 60 requests/minute limit a strict per-minute window (resets at :00), or a sliding 60-second window? What about the 5 rejections/minute?
+
+3. **Rate-limit return code**: When a caller exceeds limits, should the broker return HTTP 429 (Too Many Requests) or HTTP 403 (Forbidden)? Should the response include Retry-After headers?
+
+4. **Scope revocation during request**: If an application's Okta scope is revoked while a token request is in-flight, should the in-flight request be honored or rejected?
+
+5. **Incident creation failure**: If rejection-retry exhausts and incident creation itself fails (ops system unavailable), should the broker retry incident creation or return 503 to the caller?
+
+6. **Health endpoint in Dev/Test**: Should there be a separate health check endpoint (GET /health) that returns 200 even in Dev/Test, or is the expectation that ALL endpoints return 403 in those environments?
+
+7. **Request tracing and diagnostics**: Should the broker log request IDs or trace correlation IDs to help callers and ops correlate failures? (Excluding tokens, secrets, and Authorization headers.)
