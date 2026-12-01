@@ -43,7 +43,7 @@ With your team, pick one real backlog item that is about to be planned. In your 
 
 ### What's next?
 
-<img width="800" alt="Workshop map, Spec-driven delivery workshop: four exercises, one delivery loop. 1, Trace the loop: intent to evidence. 2, Find the missing rules: before you build. 3, Deliver a behavior: test-first, with Copilot. 4, Draft your first spec: capstone. Exercise 4 is highlighted: You are here." src="../images/workshop-map.png">
+<img width="800" alt="Workshop map, Spec-driven delivery workshop: four exercises, one delivery loop. 1, Trace the loop: intent to evidence. 2, Find the missing rules: before you build. 3, Deliver a behavior: test-first, with Copilot. 4, Draft your first spec: capstone. Exercise 4 is highlighted: You are here." src="https://github.com/hackathon-black-cat-56/skills-spec-driven-first-spec/blob/main/.github/images/workshop-map.png?raw=true">
 
 - Run the whole loop on that backlog item with your team: propose, question, decide, deliver against evidence, and keep the living spec current.
 - Read [Writing good specs](https://github.com/Fission-AI/OpenSpec/blob/main/docs/writing-specs.md) and [Team workflow](https://github.com/Fission-AI/OpenSpec/blob/main/docs/team-workflow.md) in the OpenSpec documentation.
